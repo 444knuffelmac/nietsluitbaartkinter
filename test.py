@@ -18,13 +18,12 @@ def enditalltrue():
     global enditall
     enditall = True
 
-
 # noinspection PyTypeChecker
 def closeyourself():
     if enditall:
         root.destroy()
         return
-    tk.Tk.after(root, ms=100, func=closeyourself)
+    tk.Tk.after(root, ms=33, func=closeyourself)
 keyboard.on_press_key("esc", lambda _: enditalltrue())
 def update(ind,labeltochange,windowwhereitison):
     frame = frames[ind]
@@ -63,32 +62,38 @@ def move_window(windowwhereitison,widthmovement,heightmovement,locationx,locatio
             locationy+= heightmovement
 
     windowwhereitison.geometry(f"300x300+{round(locationx)}+{round(locationy)}")
-    windowwhereitison.after(4, move_window,windowwhereitison,widthmovement,heightmovement,locationx,locationy)
+    windowwhereitison.after(33, move_window,windowwhereitison,widthmovement,heightmovement,locationx,locationy)
 
-
-# noinspection PyTypeChecker
-def allessluiten():
+def newwindow():
     rootwindow = tk.Toplevel(root)
     rootwindow.title("You are an idiot")
     rootwindow.protocol("WM_DELETE_WINDOW", allessluiten)
-    x=random.randint(0,1620)
-    y=random.randint(0,780)
+    x = random.randint(0, 1620)
+    y = random.randint(0, 780)
     rootwindow.geometry(f"300x300+{x}+{y}")
     rootwindow.resizable(False, False)
-    labeled= tk.Label(rootwindow)
+    rootwindow.attributes("-toolwindow", True)
+    labeled = tk.Label(rootwindow)
     labeled.pack()
-    root.after(0,update,0,labeled,rootwindow)
-    #labeled= tk.Label(rootwindow, image="the.gif")
-    #labeled.place(relwidth=1, relheight=1)
-    #rootwindow.bind(sequence="<Configure>",  func=lambda movedalready: verplaatst(movedalready))
+    root.after(0, update, 0, labeled, rootwindow)
+    # labeled= tk.Label(rootwindow, image="the.gif")
+    # labeled.place(relwidth=1, relheight=1)
+    # rootwindow.bind(sequence="<Configure>",  func=lambda movedalready: verplaatst(movedalready))
     # noinspection PyTypeChecker
-    tk.Tk.after(root,10,func=lambda:move_window(rootwindow,((random.random()*8)-4),((random.random()*8)-4),x,y))
-    tk.Tk.after(root,ms=1000,func=allessluiten)
+    tk.Tk.after(root, 33,
+                func=lambda: move_window(rootwindow, ((random.random() * 16) - 8), ((random.random() * 16) - 8), x, y))
+    # tk.Tk.after(root,ms=1000,func=allessluiten)
+# noinspection PyTypeChecker
+def allessluiten():
+    for i in range(3):
+        newwindow()
+
 root = tk.Tk()
 root.protocol("WM_DELETE_WINDOW", allessluiten)
 root.geometry("300x300+810+390")
 root.title("You are an idiot")
 root.resizable(False, False)
+root.attributes("-toolwindow", True)
 frameCnt = 56
 frames = [tk.PhotoImage(file='You_Are_An_Idiot_screen.gif',format = 'gif -index %i' %i) for i in range(frameCnt)]
 
@@ -96,6 +101,6 @@ label = tk.Label(root)
 label.pack()
 root.after(0, update, 0,label,root)
 sound.play(loops=-1)
-tk.Tk.after(root,ms=100,func=closeyourself)
+tk.Tk.after(root,ms=33,func=closeyourself)
 #root.bind("<Configure>", func=lambda verplaatsted: verplaatst(verplaatsted))
 root.mainloop()
